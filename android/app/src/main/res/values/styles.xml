@@ -1,0 +1,42 @@
+<resources>
+    <color name="white">#EAF0E7</color>
+    <color name="leaf">#B5D29C</color>
+    <color name="paper">#101B16</color>
+    <color name="ink">#EAF0E7</color>
+    <color name="muted">#A6B2A4</color>
+    <color name="surface">#1A2921</color>
+    <color name="surface_high">#22332A</color>
+    <color name="border">#33443A</color>
+    <color name="accent_warm">#D9C2A2</color>
+    <color name="hero_green">#405B3D</color>
+    <color name="white_light">#FFFFFF</color>
+    <color name="paper_light">#F6F7F3</color>
+    <color name="ink_light">#203027</color>
+    <color name="muted_light">#637268</color>
+    <color name="leaf_light">#456649</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="surface_high_light">#EAF0E6</color>
+    <color name="border_light">#D4DED3</color>
+    <color name="accent_warm_light">#8B5C38</color>
+    <color name="hero_green_light">#DCE9D5</color>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/leaf</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:navigationBarColor">@color/paper</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+    <style name="AppThemeLight" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/leaf_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/paper_light</item>
+        <item name="android:navigationBarColor">@color/paper_light</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">@color/paper_light</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>
