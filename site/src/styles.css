@@ -153,3 +153,5 @@ footer span{order:3;width:100%}
 figure{height:clamp(355px,103vw,525px)}
 figure:before{width:min(100%,470px)}
 }
+
+.gate-backdrop{position:fixed;inset:0;z-index:50;background:rgba(16,27,22,.55);display:grid;place-items:center;padding:18px}.gate{position:relative;background:var(--paper);color:var(--forest);border-radius:28px;max-width:460px;width:100%;padding:32px;box-shadow:0 24px 60px rgba(16,27,22,.35);max-height:92dvh;overflow:auto}.gate h2{font-size:38px;margin:0 0 10px}.gate p{font-size:16px}.gate form{display:grid;gap:12px}.gate label{display:grid;gap:6px;font-weight:650;font-size:14px}.gate input{min-height:50px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fffef6;font:inherit;color:var(--forest)}.gate .download{border:0;width:100%;margin-top:6px}.gate-close{position:absolute;top:12px;right:16px;font-size:28px;line-height:1;border:0;min-width:44px;min-height:44px}.gate-error{color:#a33b1f;font-size:14px;margin:0}.gate-ok{color:var(--leaf);font-size:14px;margin:0}

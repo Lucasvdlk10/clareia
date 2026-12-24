@@ -6,7 +6,38 @@ import '@fontsource-variable/fraunces';
 import '@fontsource-variable/fraunces/wght-italic.css';
 import './styles.css';
 const Logo=()=> <a href="#inicio" className="logo" aria-label="Clareia, início"><img src="./folha.png" alt="" width="38" height="38"/>clareia.</a>;
-const Apk=({small=false})=><a className={small?'download small':'download'} download="Clareia.apk" href="./Clareia.apk"><Download size={19}/>{small?'Baixar APK':'Baixar para Android'}</a>;
+const APK_URL='https://github.com/Lucasvdlk10/clareia/releases';
+async function submitLead(fields){
+  const params=new URLSearchParams(location.search);
+  const payload={form_name:'clareia-download',source:'site-clareia',form_token:'405d4f86eaff7a757ebfb9eba978cf66b88bd4c6',fields:{...fields,website:fields.website||''},page_url:location.href,tracking:{utm_source:params.get('utm_source')||'',utm_medium:params.get('utm_medium')||'',utm_campaign:params.get('utm_campaign')||''},wrdab_website:fields.website||'',wrdab_elapsed_ms:String(Math.max(1000,Math.round(performance.now())))};
+  const r=await fetch('https://leadshub.marketingcore.com.br/api/leads/ingest',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});
+  const result=await r.json().catch(()=>({}));
+  if(!r.ok||result.success!==true)throw new Error(result.error||r.status);
+}
+function Apk({small=false}){
+  const [open,setOpen]=useState(false);const [status,setStatus]=useState('idle');const [notice,setNotice]=useState('');
+  const label=small?'Baixar APK':'Baixar para Android';
+  let done=false;try{done=localStorage.getItem('clareia_lead_ok')==='1'}catch{}
+  if(done&&!open)return <a className={small?'download small':'download'} href={APK_URL}><Download size={19}/>{label}</a>;
+  async function submit(e){e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;const d=Object.fromEntries(new FormData(form).entries());setStatus('loading');setNotice('');
+    try{await submitLead({name:(d.name||'').trim(),phone:(d.phone||'').trim(),email:(d.email||'').trim(),website:d.website||'',app_version:'0.8.0-beta'});
+      try{localStorage.setItem('clareia_lead_ok','1')}catch{}
+      setStatus('success');setNotice('Recebido! Abrindo a página de download do APK…');window.open(APK_URL,'_blank','noopener');
+    }catch{setStatus('error');setNotice('Não conseguimos registrar seus dados agora, então o download ainda não foi liberado. Confira a conexão e tente novamente — seus dados continuam preenchidos.')}}
+  return <><button type="button" className={small?'download small':'download'} onClick={()=>setOpen(true)}><Download size={19}/>{label}</button>
+  {open&&<div className="gate-backdrop" role="presentation" onClick={e=>{if(e.target===e.currentTarget)setOpen(false)}}><div className="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <button type="button" className="gate-close" aria-label="Fechar" onClick={()=>setOpen(false)}>×</button>
+    <h2 id="gate-title">Baixar o Clareia</h2><p>Deixe seu nome, telefone e e-mail para liberar o APK beta e receber avisos das próximas versões. Sem spam.</p>
+    <form onSubmit={submit} aria-busy={status==='loading'}>
+      <label>Nome *<input name="name" autoComplete="name" required minLength={2} placeholder="Seu nome"/></label>
+      <label>Telefone / WhatsApp *<input name="phone" type="tel" autoComplete="tel" inputMode="tel" required minLength={10} placeholder="(31) 99999-9999"/></label>
+      <label>E-mail *<input name="email" type="email" autoComplete="email" required placeholder="voce@email.com"/></label>
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{position:'absolute',left:'-9999px',width:1,height:1,opacity:0}}/>
+      {status==='success'?<a className="download" href={APK_URL} target="_blank" rel="noopener"><Download size={19}/>Baixar APK agora</a>
+      :<button className="download" type="submit" disabled={status==='loading'}><Download size={19}/>{status==='loading'?'Registrando…':status==='error'?'Tentar novamente e baixar':'Liberar download'}</button>}
+      <p role={status==='error'?'alert':'status'} className={status==='error'?'gate-error':'gate-ok'}>{notice}</p>
+    </form></div></div>}</>;
+}
 function Device(){
  const el=useRef(null);
  useEffect(()=>{let active=true,clear;const mq=matchMedia('(prefers-reduced-motion: reduce)');if(!mq.matches&&!navigator.connection?.saveData){import('./folhas.js').then(({plant})=>{if(active)clear=plant(el.current)}).catch(()=>{})}return()=>{active=false;clear?.()}},[]);
